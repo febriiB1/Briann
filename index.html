@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lomba Pidato 4 Bahasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --dark: #0E0C0A;
+    --dark2: #1A1714;
+    --dark3: #252018;
+    --cream: #F5EDD6;
+    --cream2: #EAD9B0;
+    --text: #D4C99A;
+    --accent: #E8522A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 0 48px;
+    position: relative;
+  }
+
+  .osis-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 16px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .title-arabic {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    animation: fadeDown 0.7s ease both;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text);
+    margin-top: 16px;
+    line-height: 1.7;
+    animation: fadeDown 0.9s ease both;
+  }
+
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 32px auto;
+  }
+
+  /* LANGUAGE PILLS */
+  .lang-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 28px 0 48px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .lang-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream2);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .lang-pill:hover {
+    border-color: var(--gold);
+    background: var(--dark3);
+  }
+
+  .lang-num {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.4), transparent);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  /* ATURAN LIST */
+  .rules-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rule-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .rule-item:hover {
+    background: var(--dark3);
+    border-left-color: var(--accent);
+  }
+
+  .rule-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .rule-text strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* SISTEM SESI */
+  .session-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 560px) {
+    .session-flow { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .session-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 16px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .session-card:hover { transform: translateY(-3px); }
+
+  .session-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .session-card .s-num {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .session-card .s-lang {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .session-card .s-sub {
+    font-size: 11px;
+    color: var(--text);
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  .waiting-note {
+    background: linear-gradient(135deg, rgba(232,82,42,0.08), rgba(201,168,76,0.05));
+    border: 1px solid rgba(232,82,42,0.25);
+    padding: 16px 20px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  .waiting-note strong {
+    color: var(--cream);
+  }
+
+  /* PENILAIAN */
+  .scoring-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .score-item {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--dark2);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+  }
+
+  .score-item:hover { background: var(--dark3); }
+
+  .score-pct {
+    min-width: 72px;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 800;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    padding: 18px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .score-pct span {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .score-info {
+    padding: 14px 18px;
+  }
+
+  .score-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .score-desc {
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0.8;
+  }
+
+  /* JURI INFO */
+  .jury-box {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .jury-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .jury-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .jury-text strong {
+    color: var(--cream);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  /* CONTACT */
+  .contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+
+  .contact-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+
+  .contact-card .c-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 6px;
+  }
+
+  .contact-card .c-num {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .contact-card .c-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 4px 10px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 60px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  .highlight-box strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="osis-tag">MUSAT 2026</div>
+    <div class="title-arabic">مسابقة الخطابة</div>
+    <h1>Lomba Pidato<br><span>4 Bahasa</span></h1>
+    <p class="subtitle">Tunjukkan kemampuan bicara kamu dalam 4 bahasa sekaligus.<br>Arab, Inggris, Indonesia, dan Sunda.</p>
+    <div class="divider"></div>
+
+    <div class="lang-row">
+      <div class="lang-pill"><div class="lang-num">1</div> Bahasa Arab</div>
+      <div class="lang-pill"><div class="lang-num">2</div> Bahasa Inggris</div>
+      <div class="lang-pill"><div class="lang-num">3</div> Bahasa Indonesia</div>
+      <div class="lang-pill"><div class="lang-num">4</div> Bahasa Sunda</div>
+    </div>
+  </header>
+
+  <!-- ATURAN -->
+  <div class="section">
+    <div class="section-label">Aturan Lomba</div>
+    <div class="section-title">Yang Perlu Kamu Tahu Sebelum Tampil</div>
+
+    <div class="rules-grid">
+      <div class="rule-item">
+        <div class="rule-num">01</div>
+        <div class="rule-text">Setiap peserta <strong>tampil dalam satu bahasa saja</strong> sesuai kategori yang dipilih saat pendaftaran.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">02</div>
+        <div class="rule-text">Peserta wajib <strong>hadir tepat waktu</strong> sesuai sesi yang sudah ditentukan. Keterlambatan bisa mempengaruhi penilaian atau diskualifikasi.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">03</div>
+        <div class="rule-text">Teks pidato <strong>boleh disiapkan sebelumnya</strong>, tapi saat tampil <strong>tidak boleh membaca teks</strong>. Hafalkan ya!</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">04</div>
+        <div class="rule-text">Durasi pidato <strong>maksimal 7 menit</strong> per peserta. Juri akan memberi tanda ketika waktu hampir habis.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">05</div>
+        <div class="rule-text">Materi pidato harus bersifat <strong>positif, edukatif, dan tidak menyinggung</strong> pihak manapun (SARA).</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">06</div>
+        <div class="rule-text">Karya pidato harus <strong>orisinil</strong>, bukan hasil plagiat atau hasil AI sepenuhnya. Keaslian karya jadi salah satu aspek penilaian.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">07</div>
+        <div class="rule-text">Peserta wajib <strong>berpakaian sopan dan rapi</strong> saat tampil. Penampilan fisik juga dilihat oleh juri.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">08</div>
+        <div class="rule-text"><strong>Keputusan juri bersifat final</strong> dan tidak bisa diganggu gugat. Sporting ya!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SISTEM SESI -->
+  <div class="section delay-1">
+    <div class="section-label">Sistem & Alur Lomba</div>
+    <div class="section-title">Gimana Jalannya Lomba?</div>
+
+    <div class="highlight-box">
+      Semua peserta berkumpul di <strong>satu ruangan yang sama</strong> dan dinilai oleh <strong>2 juri</strong> sepanjang acara berlangsung. Rolling sesi dilakukan per bahasa, jadi setiap sesi fokus ke satu bahasa dulu sampai semua peserta di sesi itu selesai tampil.
+    </div>
+
+    <div class="section-label" style="margin-top: 24px;">Urutan Sesi</div>
+    <div class="session-flow">
+      <div class="session-card">
+        <div class="s-num">Sesi 1</div>
+        <div class="s-lang">🕌 Arab</div>
+        <div class="s-sub">البلاغة العربية</div>
+      </div>
+      <div class="session-card">
+        <div class="s-num">Sesi 2</div>
+        <div class="s-lang">🌐 Inggris</div>
+        <div class="s-sub">English Speech</div>
+      </div>
+      <div class="session-card">
+        <div class="s-num">Sesi 3</div>
+        <div class="s-lang">🇮🇩 Indonesia</div>
+        <div class="s-sub">Pidato Nasional</div>
+      </div>
+      <div class="session-card">
+        <div class="s-num">Sesi 4</div>
+        <div class="s-lang">🌿 Sunda</div>
+        <div class="s-sub">Biantara Sunda</div>
+      </div>
+    </div>
+
+    <div class="waiting-note">
+      💡 <strong>Buat yang belum giliran tampil:</strong> santai dulu di luar ruangan! Kamu bisa jajan ke kantin, ngobrol sama teman, atau latihan kecil supaya lebih siap. Yang penting, pastiin kamu sudah siap dan ada di depan ruangan sebelum giliran kamu dipanggil.
+    </div>
+  </div>
+
+  <!-- PENILAIAN -->
+  <div class="section delay-2">
+    <div class="section-label">Aspek Penilaian</div>
+    <div class="section-title">Dinilai dari Apa Aja?</div>
+
+    <div class="scoring-list">
+      <div class="score-item">
+        <div class="score-pct">30%<span>Bobot</span></div>
+        <div class="score-info">
+          <div class="score-name">Isi dan Struktur Pidato</div>
+          <div class="score-desc">Pembukaan, isi, penutup, dan alur logika pidato kamu. Ini bagian terbesar, jadi pastiin struktur pidato kamu jelas dan mengalir!</div>
+        </div>
+      </div>
+      <div class="score-item">
+        <div class="score-pct">25%<span>Bobot</span></div>
+        <div class="score-info">
+          <div class="score-name">Penguasaan Bahasa</div>
+          <div class="score-desc">Kosakata, grammar, dan pelafalan yang digunakan. Gunakan bahasa yang sesuai dan hindari campur-campur ya.</div>
+        </div>
+      </div>
+      <div class="score-item">
+        <div class="score-pct">20%<span>Bobot</span></div>
+        <div class="score-info">
+          <div class="score-name">Pengucapan dan Intonasi</div>
+          <div class="score-desc">Volume suara, intonasi yang bervariasi, dan jeda yang tepat. Jangan monoton, buat audiens tetap terjaga!</div>
+        </div>
+      </div>
+      <div class="score-item">
+        <div class="score-pct">15%<span>Bobot</span></div>
+        <div class="score-info">
+          <div class="score-name">Penampilan dan Gestur</div>
+          <div class="score-desc">Eye contact, postur tubuh, dan gerakan tangan yang mendukung pidato. Juri juga lihat cara kamu membawakan diri di atas panggung.</div>
+        </div>
+      </div>
+      <div class="score-item">
+        <div class="score-pct">10%<span>Bobot</span></div>
+        <div class="score-info">
+          <div class="score-name">Kreativitas dan Kesan Umum</div>
+          <div class="score-desc">Keaslian karya, pendekatan yang humanis, dan kesan keseluruhan yang kamu tinggalkan. Jadilah diri sendiri dan tampil unik!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JURI -->
+  <div class="section delay-3">
+    <div class="section-label">Sistem Juri</div>
+    <div class="section-title">Siapa yang Menilai?</div>
+
+    <div class="jury-box">
+      <div class="jury-icon">⚖️</div>
+      <div class="jury-text">
+        <strong>2 Juri untuk Semua Sesi</strong>
+        Di setiap sesi, ada 2 juri yang menilai langsung di dalam ruangan. Juri yang sama akan menilai dari sesi pertama sampai terakhir, jadi penilaian tetap konsisten dan adil untuk semua peserta. Nilai akhir merupakan rata-rata dari penilaian kedua juri.
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTAK -->
+  <div class="section">
+    <div class="section-label">Narahubung</div>
+    <div class="section-title">Ada Pertanyaan? Hubungi Kami!</div>
+
+    <p style="font-size: 14px; color: var(--text); margin-bottom: 4px; line-height: 1.7;">
+      Mau daftar, nanya teknis lomba, atau ada hal lain yang mau ditanyain? Langsung aja kontak panitia di bawah ini ya. Kita siap bantu!
+    </p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="c-name">Febri</div>
+        <div class="c-num">+62 821-1562-2493</div>
+        <div class="c-badge">Narahubung</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-name">Septi</div>
+        <div class="c-num">+62 831-6362-3339</div>
+        <div class="c-badge">Narahubung</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="divider"></div>
+    <p>LOMBA PIDATO 4 BAHASA &nbsp;·&nbsp; ORGANIZED BY OSIS</p>
+    <p style="margin-top: 6px;">Yuk tunjukkan suaramu. Kamu pasti bisa! 🎤</p>
+  </footer>
+
+</div>
+</body>
+</html>
